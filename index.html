@@ -11,10 +11,24 @@
 *{box-sizing:border-box}
 body{margin:0;background:#0b0907;font-family:Inter,system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.switch{position:sticky;top:0;z-index:20;height:52px;display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:8px 12px;background:#0b0907ee;backdrop-filter:blur(8px);border-bottom:1px solid #3a2d24}
-.switch button:first-child{margin-left:auto}.switch button:last-child{margin-right:auto}
-.switch button{flex:none;font:600 14px Cinzel,serif;letter-spacing:.04em;color:#cdb9a0;background:transparent;border:1px solid #4a3a2e;border-radius:99px;padding:7px 18px;cursor:pointer}
-.switch button[aria-pressed=true]{background:#e0b25a;color:#120d0a;border-color:#e0b25a}
+.switch{position:sticky;top:0;z-index:20;height:52px;display:flex;gap:6px;align-items:center;justify-content:center;padding:8px;background:#0b0907ee;backdrop-filter:blur(8px);border-bottom:1px solid #3a2d24}
+.pager{display:flex;gap:6px;align-items:center;justify-content:center;min-width:0}
+.pager button[hidden]{display:none}
+.switch button,.swgrid button{flex:none;font:600 14px Cinzel,serif;letter-spacing:.04em;color:#cdb9a0;background:transparent;border:1px solid #4a3a2e;border-radius:99px;padding:7px 14px;cursor:pointer}
+.switch button:hover,.swgrid button:hover{border-color:#e0b25a}
+.switch button[aria-pressed=true],.swgrid button[aria-pressed=true]{background:#e0b25a;color:#120d0a;border-color:#e0b25a}
+.switch .sw-ico{width:34px;height:34px;padding:0;display:grid;place-items:center;border-radius:50%;font:700 18px Inter,sans-serif;letter-spacing:0;line-height:1}
+.switch .sw-ico:disabled{opacity:.3;cursor:default;border-color:#4a3a2e}
+.switch .sw-ico[aria-expanded=true]{background:#e0b25a;color:#120d0a;border-color:#e0b25a}
+.sw-count{font:12px Inter,sans-serif;color:#8f8272;min-width:36px;text-align:center}
+.switch.single .sw-nav{display:none}
+@media (max-width:600px){.sw-count{display:none}.switch .pager button[data-champ]{padding:7px 10px;font-size:13px}}
+.swpanel{position:fixed;z-index:19;left:0;right:0;top:52px;bottom:0;background:#0b0907fc;backdrop-filter:blur(6px);overflow:auto;padding:16px}
+.swpanel[hidden]{display:none}
+.swgrid{max-width:900px;margin:0 auto;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.swgrid button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px;border-radius:14px}
+.swgrid .cico{width:52px;height:52px;margin:0;border-radius:12px}
+.swgrid button[aria-pressed=true] .cico{border-color:#120d0a}
 .champ[hidden]{display:none}
 
 .cico{display:inline-block;width:26px;height:26px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:-3px 8px -3px -8px;border:1px solid #e0b25a88}
@@ -657,7 +671,14 @@ th{color:var(--gold);font-family:Cinzel,serif;font-size:14px}
 </style>
 </head>
 <body>
-<div class="switch" role="tablist" aria-label="Choose a champion"><button type="button" data-champ="rek-sai">Rek'Sai</button><button type="button" data-champ="kindred">Kindred</button><button type="button" data-champ="shaco">Shaco</button><button type="button" data-champ="gwen">Gwen</button><button type="button" data-champ="shen">Shen</button><button type="button" data-champ="evelynn">Evelynn</button><button type="button" data-champ="talon">Talon</button></div>
+<div class="switch" id="switch" role="tablist" aria-label="Choose a champion">
+<button type="button" class="sw-ico sw-nav" id="swPrev" aria-label="Previous champions">&#8249;</button>
+<div class="pager" id="pager"><button type="button" data-champ="rek-sai">Rek'Sai</button><button type="button" data-champ="kindred">Kindred</button><button type="button" data-champ="shaco">Shaco</button><button type="button" data-champ="gwen">Gwen</button><button type="button" data-champ="shen">Shen</button><button type="button" data-champ="evelynn">Evelynn</button><button type="button" data-champ="talon">Talon</button></div>
+<button type="button" class="sw-ico sw-nav" id="swNext" aria-label="Next champions">&#8250;</button>
+<span class="sw-count sw-nav" id="swCount" aria-live="polite"></span>
+<button type="button" class="sw-ico" id="swGrid" aria-label="All champions" aria-expanded="false" aria-controls="swPanel">&#9638;</button>
+</div>
+<div class="swpanel" id="swPanel" hidden><div class="swgrid"><button type="button" data-champ="rek-sai">Rek'Sai</button><button type="button" data-champ="kindred">Kindred</button><button type="button" data-champ="shaco">Shaco</button><button type="button" data-champ="gwen">Gwen</button><button type="button" data-champ="shen">Shen</button><button type="button" data-champ="evelynn">Evelynn</button><button type="button" data-champ="talon">Talon</button></div></div>
 <div class="champ" id="c-rek-sai" hidden>
 
 
@@ -2249,19 +2270,43 @@ th{color:var(--gold);font-family:Cinzel,serif;font-size:14px}
 
 (function(){
   var keys=["rek-sai", "kindred", "shaco", "gwen", "shen", "evelynn", "talon"];
-  var btns=[].slice.call(document.querySelectorAll('.switch button'));
+  var all=[].slice.call(document.querySelectorAll('button[data-champ]'));
+  var bar=[].slice.call(document.querySelectorAll('#pager button[data-champ]'));
+  var sw=document.getElementById('switch'), prev=document.getElementById('swPrev'), next=document.getElementById('swNext');
+  var cnt=document.getElementById('swCount'), gbtn=document.getElementById('swGrid'), panel=document.getElementById('swPanel');
+  var page=0, current=keys[0];
+  function size(){var w=window.innerWidth;return w<460?2:w<680?3:w<980?5:7}
+  function pageOf(k){return Math.floor(keys.indexOf(k)/size())}
+  function render(){
+    var n=size(), pc=Math.max(1,Math.ceil(bar.length/n));
+    if(page>pc-1)page=pc-1; if(page<0)page=0;
+    bar.forEach(function(b,i){b.hidden=!(i>=page*n&&i<(page+1)*n)});
+    prev.disabled=(page===0); next.disabled=(page>=pc-1);
+    cnt.textContent=(page+1)+' / '+pc;
+    sw.classList.toggle('single',pc<2);
+  }
+  function closePanel(){panel.hidden=true;gbtn.setAttribute('aria-expanded','false')}
   function show(k,scroll){
     if(keys.indexOf(k)<0)k=keys[0];
+    current=k; page=pageOf(k); render();
     keys.forEach(function(x){document.getElementById('c-'+x).hidden=(x!==k)});
-    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.champ===k)});
-    document.title=btns.filter(function(b){return b.dataset.champ===k})[0].textContent+' Jungle Guide for Bronze';
+    all.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.champ===k)});
+    document.title=all.filter(function(b){return b.dataset.champ===k})[0].textContent+' Jungle Guide for Bronze';
     try{localStorage.setItem('lol_champ',k)}catch(e){}
     if(scroll)window.scrollTo(0,0);
   }
-  btns.forEach(function(b){b.addEventListener('click',function(){
+  all.forEach(function(b){b.addEventListener('click',function(){
     try{history.replaceState(null,'','#'+b.dataset.champ)}catch(e){location.hash=b.dataset.champ}
-    show(b.dataset.champ,true);
+    closePanel(); show(b.dataset.champ,true);
   })});
+  prev.addEventListener('click',function(){page--;render()});
+  next.addEventListener('click',function(){page++;render()});
+  gbtn.addEventListener('click',function(){
+    var open=panel.hidden; panel.hidden=!open; gbtn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  panel.addEventListener('click',function(e){if(e.target===panel||e.target.className==='swgrid')closePanel()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closePanel()});
+  window.addEventListener('resize',function(){page=pageOf(current);render()});
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('[data-go]');if(!a)return;
     e.preventDefault();var t=document.getElementById(a.dataset.go);
@@ -2288,8 +2333,7 @@ th{color:var(--gold);font-family:Cinzel,serif;font-size:14px}
         var c=j.data&&j.data[id]; if(!c)return;
         var sq=base+'/cdn/'+ver+'/img/champion/'+c.image.full;
         var root=document.getElementById('c-'+key); if(!root)return;
-        var btn=document.querySelector('.switch button[data-champ="'+key+'"]');
-        if(btn)pic(sq,'cico',function(i){btn.insertBefore(i,btn.firstChild)});
+        [].slice.call(document.querySelectorAll('button[data-champ="'+key+'"]')).forEach(function(btn){pic(sq,'cico',function(i){btn.insertBefore(i,btn.firstChild)})});
         var hero=root.querySelector('.hero');
         if(hero)pic(sq,'heroico',function(i){hero.insertBefore(i,hero.firstChild)});
         var src={P:base+'/cdn/'+ver+'/img/passive/'+c.passive.image.full};
