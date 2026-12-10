@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jungle Guides for Bronze (LoL, PH server)</title>
-<meta name="claude:search" content="A League of Legends jungle guide site with a champion switcher. Each champion page has runes, items, abilities, game plan by stage and common Bronze mistakes in plain English with original diagrams. Currently covers Rek'Sai, Kindred, Shaco (AD and AP), Gwen and Shen. Also known as a champion build cheat sheet.">
+<meta name="claude:search" content="A League of Legends jungle guide site with a champion switcher. Each champion page has runes, items, abilities, game plan by stage and common Bronze mistakes in plain English with original diagrams. Currently covers Rek'Sai, Kindred, Shaco (AD and AP), Gwen, Shen and Evelynn. Also known as a champion build cheat sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -481,11 +481,97 @@ th{color:var(--gold);font-family:Cinzel,serif;font-size:14px}
 .bs-hint{font-size:13px;color:var(--mut);margin:8px 0 0}
 
 }
+#c-evelynn{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;min-height:100vh;
+
+&{--bg:#12081a;--card:#1c1026;--card2:#2a1838;--ink:#eef0f4;--mut:#a3adbb;--gold:#f5c6ff;--acc:#ff4fb0;--acc2:#b36bff;--ok:#6fcf8a;--warn:#f2c14e;--bad:#ef6b5b;--line:#3a2150}
+@media (prefers-color-scheme:light){&{--bg:#f4f4f8;--card:#ffffff;--card2:#e8e9f1;--ink:#1a1d27;--mut:#555d6e;--gold:#8a2d9c;--acc:#c2166f;--acc2:#6a2fc0;--ok:#237a42;--warn:#9a6b00;--bad:#b3392b;--line:#d5d8e4}}
+*{box-sizing:border-box}
+
+h1,h2,h3{font-family:Cinzel,serif;margin:0}
+
+.hero{padding:56px 20px 0;text-align:center;background:linear-gradient(180deg,#2e0f3d 0%,#12081a 100%);color:#eef0f4;overflow:hidden}
+.hero h1{font-size:clamp(34px,8vw,68px);letter-spacing:.05em}
+.hero h1 span{color:#ff4fb0}
+.hero p{max-width:640px;margin:12px auto 0;color:#b9c2d0}
+.hero .kick{font-size:13px;letter-spacing:.3em;color:#f5c6ff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0 0}
+.chip{border:1px solid #ffffff2b;background:#ffffff0d;padding:5px 12px;border-radius:99px;font-size:13px;color:#e3e8f0}
+.hero svg{display:block;width:100%;max-width:900px;margin:18px auto 0}
+nav{position:sticky;top:52px;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+nav a{white-space:nowrap;text-decoration:none;color:var(--mut);padding:6px 12px;border-radius:8px;font-size:14px;font-weight:500}
+nav a:hover{background:var(--card2);color:var(--ink)}
+main{max-width:980px;margin:0 auto;padding:12px 16px 80px}
+section{padding-top:44px}
+section>h2{font-size:clamp(24px,5vw,34px);color:var(--acc);margin-bottom:6px}
+.lede{color:var(--mut);margin:0 0 18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{margin:.4em 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;margin-right:6px;letter-spacing:.03em}
+.t-ok{background:#6fcf8a26;color:var(--ok)}.t-warn{background:#f2c14e26;color:var(--warn)}.t-bad{background:#ef6b5b26;color:var(--bad)}
+.tip{border-left:4px solid var(--acc);background:var(--card2);padding:12px 16px;border-radius:0 12px 12px 0;margin:16px 0}
+.dia{width:100%;max-width:780px;display:block;margin:12px auto}
+.ab{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.ab .card b.k{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--card2);color:var(--acc);margin-right:8px;font-family:Cinzel,serif}
+.ab small{color:var(--mut);display:block;margin-top:4px;font-size:14px}
+.items{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 16px;align-items:center}
+.it{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);padding:8px 12px;border-radius:10px;font-weight:500;font-size:14px}
+.it i{display:grid;place-items:center;width:26px;height:26px;border-radius:6px;font-style:normal;font-weight:800;font-size:13px;color:#10121a}
+.arrow{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--gold);font-family:Cinzel,serif;font-size:14px}
+.phase{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:10px}
+.phase .card{border-top:4px solid var(--acc)}
+.phase ul,.card ul{margin:8px 0 0;padding-left:20px}.phase li,.card li{margin:4px 0}
+.ms{display:flex;flex-direction:column;gap:10px}
+.ms .card{display:flex;gap:14px;align-items:flex-start}
+.ms .tag{flex:none;margin-top:2px}
+.foot{color:var(--mut);font-size:13px;margin-top:30px}
+.mode{display:flex;gap:8px;margin:6px 0 16px}
+.mode button{font:600 14px Inter,sans-serif;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 18px;cursor:pointer}
+.mode button[aria-pressed=true]{background:var(--acc);color:#10121a;border-color:var(--acc)}
+.pane[hidden]{display:none}
+.src{font-size:12px;color:var(--mut)}
+
+.bset{--b:var(--acc,var(--teal,var(--void,#e0b25a)));margin:10px 0 6px}
+.bs-pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.bs-pick button{font:600 14px Inter,system-ui,sans-serif;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;text-align:left}
+.bs-pick button:hover{color:var(--ink)}
+.bs-pick button[aria-pressed=true]{background:var(--b);color:#10121a;border-color:var(--b)}
+.bs-when{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--b);border-radius:12px;padding:12px 16px;margin:0 0 14px}
+.bs-when b{display:block}
+.bs-src{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;margin-right:6px}
+.bs-src.d{background:#6fcf8a26;color:var(--ok,#6fcf8a)}.bs-src.r{background:#f2c14e26;color:var(--warn,#f2c14e)}
+.bs-note{font-size:13px;color:var(--mut);margin:6px 0 0}
+.bs-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.bs-item{position:relative;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:76px;display:flex;flex-direction:row;align-items:center;gap:10px}
+.bs-item:hover{transform:translateY(-2px);border-color:var(--c)}
+.bs-item[aria-pressed=true]{background:var(--card2);box-shadow:0 0 0 2px var(--c)}
+.bs-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.bs-item .n{font:800 20px Cinzel,serif;color:var(--c);line-height:1}
+.bs-item .nm{font-weight:600;font-size:14px;line-height:1.25}
+.bs-item .ct{font-size:12px;color:var(--mut)}
+.bs-item.dmg{--c:#ef6b5b}.bs-item.tank{--c:#6ea8ff}.bs-item.magic{--c:#b06cff}.bs-item.boots{--c:#8fb3d9}
+.bs-ico{flex:none;width:44px;height:44px;border-radius:8px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;font:700 13px Cinzel,serif;color:var(--mut)}
+.bs-ico img{width:100%;height:100%;display:block;object-fit:cover}
+.bs-ico.has{border-color:var(--c,var(--b));background:transparent}
+.bs-ico.lg{width:56px;height:56px;border-radius:10px;font-size:15px}
+.bs-detail{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.bs-dh{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.bs-dh h4{margin:0;font:700 18px Cinzel,serif}
+.bs-detail .cat{font-size:12px;color:var(--mut)}
+.bs-detail p{margin:6px 0}
+.bs-detail .lbl{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--b);text-transform:uppercase;display:block}
+.bs-hint{font-size:13px;color:var(--mut);margin:8px 0 0}
+
+}
 
 </style>
 </head>
 <body>
-<div class="switch" role="tablist" aria-label="Choose a champion"><button type="button" data-champ="rek-sai">Rek'Sai</button><button type="button" data-champ="kindred">Kindred</button><button type="button" data-champ="shaco">Shaco</button><button type="button" data-champ="gwen">Gwen</button><button type="button" data-champ="shen">Shen</button></div>
+<div class="switch" role="tablist" aria-label="Choose a champion"><button type="button" data-champ="rek-sai">Rek'Sai</button><button type="button" data-champ="kindred">Kindred</button><button type="button" data-champ="shaco">Shaco</button><button type="button" data-champ="gwen">Gwen</button><button type="button" data-champ="shen">Shen</button><button type="button" data-champ="evelynn">Evelynn</button></div>
 <div class="champ" id="c-rek-sai" hidden>
 
 
@@ -1135,6 +1221,109 @@ th{color:var(--gold);font-family:Cinzel,serif;font-size:14px}
 
 
 </div>
+<div class="champ" id="c-evelynn" hidden>
+
+<header class="hero">
+  <div class="kick">JUNGLE GUIDE · PHILIPPINES SERVER · BRONZE</div>
+  <h1>EVE<span>LYNN</span></h1>
+  <p>The stealth assassin. Farm quietly, stay unseen, and use the charm and your ult to take down one target at a time.</p>
+  <div class="chips"><span class="chip">AP assassin</span><span class="chip">Flash + Smite</span><span class="chip">Stealth</span><span class="chip">Difficulty: high</span></div>
+  <svg viewBox="0 0 900 190" role="img" aria-label="Original illustration of a dashed detection ring in purple smoke with a faint shape inside it">
+<defs><radialGradient id="ev-eg1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff4fb0" stop-opacity=".55"/><stop offset="1" stop-color="#ff4fb0" stop-opacity="0"/></radialGradient></defs>
+<circle cx="450" cy="100" r="95" fill="url(#ev-eg1)"/>
+<circle cx="450" cy="100" r="78" fill="none" stroke="#f5c6ff" stroke-width="2" stroke-dasharray="3 9" opacity=".8"/>
+<circle cx="450" cy="100" r="46" fill="none" stroke="#b36bff" stroke-width="2" opacity=".7"/>
+<path d="M450 62 L470 100 L450 138 L430 100Z" fill="#ff4fb0" opacity=".28"/>
+<g fill="#f5c6ff" opacity=".55"><circle cx="220" cy="55" r="3"/><circle cx="300" cy="150" r="2.5"/><circle cx="680" cy="60" r="3"/><circle cx="620" cy="152" r="2.5"/></g>
+<path d="M0 190V150 Q160 120 330 150 T660 145 T900 135 V190Z" fill="#1a0b24"/><path d="M0 190V170 Q220 150 450 172 T900 165 V190Z" fill="#12081a"/>
+</svg>
+</header>
+<nav><a href="#evelynn" data-go="ev-idea">The idea</a><a href="#evelynn" data-go="ev-abilities">Abilities</a><a href="#evelynn" data-go="ev-build">Runes & items</a><a href="#evelynn" data-go="ev-nuance">Things guides skip</a><a href="#evelynn" data-go="ev-plan">Game plan</a><a href="#evelynn" data-go="ev-matchups">Matchups</a><a href="#evelynn" data-go="ev-mistakes">Mistakes</a></nav>
+<main>
+
+<section id="ev-idea">
+  <h2>The idea in 30 seconds</h2>
+  <p class="lede">Evelynn is an assassin. She farms quietly, stays out of sight, and kills one target at a time with a charm and a burst of magic damage.</p>
+  <div class="grid">
+    <div class="card"><h3>Why pick her</h3><p>When she gets her charm and her ult, she can delete a squishy champion before their team reacts. Her stealth also lets her take objectives and flank fights.</p></div>
+    <div class="card"><h3>What to watch for</h3><p>Her early game is weak, and enemy wards, towers and Control Wards can reveal her once she has her full stealth. If she's found without her ult, she's in trouble.</p></div>
+    <div class="card"><h3>Real-life version</h3><p>Think of a pickpocket in a crowd. She's strong when nobody looks at her and weak when somebody's watching. The skill is picking the moment, not winning fair fights.</p></div>
+  </div>
+  <div class="tip"><b>Honest note:</b> the sites I checked (Mobalytics and U.GG) put her at about 50% win rate overall. She isn't a free climb. Her results come from how well you pick targets and time the charm.</div>
+</section>
+
+<section id="ev-abilities">
+  <h2>Her kit, in plain English</h2>
+  <p class="lede">The charm and the ult are your two big buttons. Learn how long each one takes before you try them in a real fight.</p>
+  <div class="ab"><div class="card"><b class="k">P</b><b>Demon Shade</b><small>When you're out of combat, you turn stealthy. From level 6 it becomes full camouflage. Enemy champions within about 700 units can still see you. Attacking or casting breaks it, and a few seconds later it comes back. When you're low on health, it heals you fast.</small></div><div class="card"><b class="k">Q</b><b>Hate Spike</b><small>A dart that marks the target, then you can recast it up to 3 more times for free as long as an enemy is close. Your next few hits on the marked target do bonus damage. It's your clear tool and your poke.</small></div><div class="card"><b class="k">W</b><b>Allure</b><small>Curses a target. If you wait about 2.5 seconds, your next hit charms them and lowers their magic resistance. Hit earlier and it only slows. On big jungle monsters it charms and deals extra damage.</small></div><div class="card"><b class="k">E</b><b>Whiplash</b><small>A short-range lash that deals damage based on the target's max health. When you re-enter stealth, it resets and your next E becomes a dash through enemies.</small></div><div class="card"><b class="k">R</b><b>Last Caress</b><small>You turn untargetable for a moment, hit a cone in front of you, then blink backward. Enemies below 30% health take much bigger damage. It also brings your stealth back fast.</small></div></div>
+  <div class="tip"><b>Skill order:</b> Q first, then E, and W last, with R at levels 6, 11 and 16. That's the order Mobalytics and U.GG both show.</div>
+</section>
+
+<section id="ev-build">
+  <h2>Runes &amp; items</h2>
+  <p class="lede">Data is from Mobalytics (Patch 16.23, Emerald+) and U.GG (Patch 26.24). Rune details I could read are from Mobalytics and OP.GG.</p>
+  <div class="grid">
+    <div class="card"><h3>Runes (most popular)</h3><p><b>Electrocute</b> with Sudden Impact, Grisly Mementos and Relentless Hunter. Secondary: Absolute Focus and Gathering Storm.</p><p><b>Shards:</b> Adaptive Force, Adaptive Force, Health Scaling. Mobalytics says to adjust the defense shard to the matchup.</p></div>
+    <div class="card"><h3>Other keystones</h3><p><span class="tag t-warn">Alt</span> Dark Harvest is the second most used, but it did worse on OP.GG (47.7% against 51.4% for Electrocute).</p><p>OP.GG shows Electrocute in about 87% of games.</p></div>
+    <div class="card"><h3>Spells &amp; start</h3><p><b>Flash + Smite.</b></p><p>Start with your jungle pet and a Stealth Ward, then Dark Seal and an Amplifying Tome early.</p></div>
+  </div>
+  <h3 style="margin:26px 0 4px;font-size:20px">Build sets</h3>
+  <div class="bset" data-builds="evelynn"></div><p class="bs-hint">Tap a set to switch, then tap an item for details.</p>
+</section>
+
+<section id="ev-nuance">
+  <h2>Things most guides skip</h2>
+  <p class="lede">The numbers below come from the League wiki unless I say otherwise. They're the small rules that decide whether a gank works.</p>
+  <svg class="dia" viewBox="0 0 780 240" role="img" aria-label="Diagram: an enemy inside the detection ring can see Evelynn, an enemy outside cannot, and a ward or tower reveals her anywhere in its range">
+    <rect width="780" height="240" rx="14" fill="var(--card)" stroke="var(--line)"/>
+    <circle cx="290" cy="122" r="92" fill="#ff4fb01f" stroke="var(--acc)" stroke-width="3" stroke-dasharray="6 6"/>
+    <path d="M290 105 L305 122 L290 139 L275 122Z" fill="var(--acc)"/><text x="290" y="170" text-anchor="middle" fill="var(--ink)" font-size="12">You, in stealth</text>
+    <text x="290" y="62" text-anchor="middle" fill="var(--acc)" font-size="12" font-weight="700">about 700 units</text>
+    <circle cx="350" cy="110" r="12" fill="var(--warn)"/><text x="350" y="88" text-anchor="middle" fill="var(--warn)" font-size="11">inside = sees you</text>
+    <circle cx="60" cy="60" r="12" fill="var(--ok)"/><text x="60" y="92" text-anchor="middle" fill="var(--ink)" font-size="12">outside = can't</text>
+    <rect x="560" y="76" width="44" height="82" rx="8" fill="var(--card2)" stroke="var(--line)"/><text x="582" y="122" text-anchor="middle" fill="var(--ink)" font-size="11">Ward /</text><text x="582" y="136" text-anchor="middle" fill="var(--ink)" font-size="11">Tower</text>
+    <circle cx="582" cy="117" r="70" fill="none" stroke="var(--bad)" stroke-width="2.5" stroke-dasharray="3 7"/>
+    <text x="582" y="212" text-anchor="middle" fill="var(--bad)" font-size="12" font-weight="700">Reveals camouflage in its range</text>
+  </svg>
+  <div class="grid">
+    <div class="card"><h3>1. The charm needs a pause</h3><p>Allure has to sit on the target for about 2.5 seconds before your next hit becomes a charm. Hit it earlier and it's only a slow with some mana back. If they leave the range, the delay is wasted.</p></div>
+    <div class="card"><h3>2. W is also your camp nuke</h3><p>On big jungle monsters, Allure charms them for a few seconds and adds extra magic damage. An older Challenger guide says to chain your Q casts first and drop W in the short gap after.</p></div>
+    <div class="card"><h3>3. R brings stealth back fast</h3><p>Casting your ult cuts the stealth timer to about 1.25 seconds, and you blink back 700 units. That makes R an escape as much as a finisher. Aim the blink so you land somewhere safe.</p></div>
+    <div class="card"><h3>4. Stealth makes E a dash</h3><p>When you re-enter stealth, E resets and the next one dashes through enemies. So after an R (which brings stealth back quickly), your next E should be the dash version.</p></div>
+    <div class="card"><h3>5. R is a finisher</h3><p>The ult does much more damage to enemies below 30% health. It's a long cooldown (120, 100 or 80 seconds by rank), and Mobalytics says to avoid risky picks while it's down.</p></div>
+    <div class="card"><h3>6. Be hidden before the lane</h3><p>Mobalytics says to turn stealthy in your own jungle before you walk to a lane, so you don't pop into enemy wards. Control Wards, towers and similar vision reveal full camouflage.</p></div>
+  </div>
+</section>
+
+<section id="ev-plan">
+  <h2>Game plan by stage</h2>
+  <p class="lede">Her power comes in steps: level 6, then your first item, then your full build.</p>
+  <div class="phase"><div class="card"><h3>Early (0-15)</h3><ul><li>Farm clean and avoid fights with strong early junglers. OP.GG's tip is to keep a safe route until level 6.</li><li>Be ready for an early invade. The wiki notes her stealth isn't online before 6.</li><li>Take free camps and pick up your first ganks only when they're clearly good.</li></ul></div><div class="card"><h3>Mid (15-25)</h3><ul><li>With your ult and a first item, look for lone targets: a laner who's pushed out, or someone walking to a camp.</li><li>Use the 2.5-second charm on someone who can't dodge, like a target who is stuck or distracted.</li><li>Keep control of objectives with stealth. Check for wards before you go in.</li></ul></div><div class="card"><h3>Late (25+)</h3><ul><li>Flank. Come from the side or behind and aim at the carry.</li><li>Keep R for the kill. If it's down, don't take a risky fight.</li><li>Don't walk through unwarded dark spots of the map when you have no escape.</li></ul></div></div>
+</section>
+
+<section id="ev-matchups">
+  <h2>Matchups</h2>
+  <p class="lede">U.GG (Patch 26.24, Emerald+) shows her lowest win rates against these junglers. Other sites list different names, so treat this as a guide, not a rule.</p>
+  <div class="grid">
+    <div class="card"><span class="tag t-bad">HARD</span><ul><li><b>Karthus:</b> 36.4%</li><li><b>Elise:</b> 37.1%</li><li><b>Nocturne:</b> 41.8%</li><li><b>Lillia:</b> 42.5%</li><li><b>Udyr, Zac:</b> about 43%</li></ul></div>
+    <div class="card"><span class="tag t-warn">YOUR OWN PICKS</span><p>Rek'Sai (44.4%) and Kindred (45.1%) are both on her hard list, so if you're on either, she's a good fight to take. Nidalee (44.8%) and Dr. Mundo (46.4%) are on it too.</p></div>
+    <div class="card"><span class="tag t-ok">EASIER</span><p>Jax and Bel'Veth show up as weak into her on both U.GG and Mobalytics. U.GG also lists Master Yi, Diana and Zed. Zac shows up on both her easy and hard lists depending on the patch, so I'd skip counting on it.</p></div>
+  </div>
+  <div class="tip"><b>Why those junglers beat her:</b> several of them are fast clearers or tanks with crowd control. I can't tell from the data why each one beats her, so treat this as my guess.</div>
+</section>
+
+<section id="ev-mistakes">
+  <h2>Common Bronze mistakes</h2>
+  <p class="lede">Severity shows how much each one costs you.</p>
+  <div class="ms"><div class="card"><span class="tag t-bad">HIGH</span><div><b>Fighting before level 6.</b> OP.GG's tip says to avoid strong early junglers. Farm and wait for your ult.</div></div><div class="card"><span class="tag t-bad">HIGH</span><div><b>Charming too early.</b> If you hit before the 2.5 seconds are up, it's only a slow. Wait for the charm.</div></div><div class="card"><span class="tag t-warn">MED</span><div><b>Walking into lane visible.</b> Wards and towers reveal you. Go stealthy first, and check for vision.</div></div><div class="card"><span class="tag t-warn">MED</span><div><b>Using the ult on a full-health target.</b> It does most of its damage below 30% health. Use it to finish.</div></div><div class="card"><span class="tag t-ok">LOW</span><div><b>Casting Q once and walking away.</b> The recasts are free and add most of the damage. Chain them.</div></div></div>
+  <div class="tip"><b>One goal for your next 10 games:</b> before every gank, ask "are my ult and charm ready, and could they see me coming?" If either answer is no, farm instead.</div>
+  <p class="foot">Sources: Mobalytics (Patch 16.23 build; counters list), U.GG (Patch 26.24), OP.GG (rune rates and an AI tip), the League wiki (ability numbers), an older Mobafire guide (camp tip). Details can change by patch. Illustrations are original sketches. Fan-made guide, not affiliated with Riot Games.</p>
+</section>
+
+</main>
+
+
+</div>
 
 <footer class="sitefoot">
 <p>Item icons and item data are loaded from Riot Games' Data Dragon.</p>
@@ -1692,9 +1881,98 @@ th{color:var(--gold);font-family:Cinzel,serif;font-size:14px}
 
 
 })();
+(function(){
+
 
 (function(){
-  var keys=["rek-sai", "kindred", "shaco", "gwen", "shen"];
+  var KEY="evelynn", ITEMS={"Banshee's Veil": {"cat": "magic", "fx": "AP and magic resist, plus a spell shield that blocks the next enemy ability.", "id": 3102}, "Lich Bane": {"cat": "magic", "fx": "Ability power, haste and move speed. After you use an ability, your next basic attack within 10 seconds hits faster and deals bonus magic damage.", "id": 3100}, "Rabadon's Deathcap": {"cat": "magic", "fx": "A huge amount of AP, and it increases your total AP by 30%.", "id": 3089}, "Shadowflame": {"cat": "magic", "fx": "AP and magic penetration, with extra damage against enemies below 40% health.", "id": 4645}, "Sorcerer's Shoes": {"cat": "boots", "fx": "Magic penetration and move speed.", "id": 3020}, "Void Staff": {"cat": "magic", "fx": "AP and a large amount of magic penetration, so it cuts through magic resist.", "id": 3135}, "Zhonya's Hourglass": {"cat": "magic", "fx": "AP and armor. The active makes you untargetable and invulnerable for 2.5 seconds, but you can't act.", "id": 3157}}, SETS=[{"name": "Standard burst (recommended)", "when": "Most games. Your default.", "src": "Data", "srcnote": "Mobalytics' most popular build for Patch 16.23 (53.5% win rate over 4,894 games). U.GG also names Lich Bane as the recommended item.", "slots": [{"item": "Lich Bane", "note": "Your first item. Every ability makes your next hit deal extra magic damage, so your combo hits harder.", "swap": "Stormsurge is listed as another first item, but that option had a 42.2% win rate on Mobalytics."}, {"item": "Sorcerer's Shoes", "note": "Magic penetration, so your burst does more damage.", "swap": ""}, {"item": "Rabadon's Deathcap", "note": "A big boost to all your ability power.", "swap": ""}, {"item": "Shadowflame", "note": "More penetration and extra damage against low-health targets, which fits your execute.", "swap": ""}, {"item": "Banshee's Veil", "note": "Blocks one spell, which helps when someone tries to catch you.", "swap": "Zhonya's Hourglass is a listed alternative if you're getting caught a lot."}, {"item": "Void Staff", "note": "Penetration against enemies who are building magic resistance.", "swap": ""}]}, {"name": "Vs tanks / lots of magic resist", "when": "The enemy is stacking magic resist or has several tanks.", "src": "Reasoned", "srcnote": "Mobalytics lists Void Staff and Shadowflame as late items. This ordering is my own reasoning: get penetration sooner when the enemy has resistance.", "slots": [{"item": "Lich Bane", "note": "Same first item.", "swap": ""}, {"item": "Sorcerer's Shoes", "note": "Penetration from the start.", "swap": ""}, {"item": "Shadowflame", "note": "Penetration early, because tanks shrug off normal damage.", "swap": ""}, {"item": "Void Staff", "note": "Take it earlier than usual here.", "swap": ""}, {"item": "Rabadon's Deathcap", "note": "Raises all your damage after the penetration is in.", "swap": ""}, {"item": "Zhonya's Hourglass", "note": "A safe-play button if you're caught after a dive.", "swap": ""}]}, {"name": "Vs burst / crowd control", "when": "They have lots of stuns, hooks or burst that can catch you.", "src": "Reasoned", "srcnote": "Mobalytics lists Banshee's Veil as a late item and Zhonya's Hourglass as situational. The order is my own reasoning.", "slots": [{"item": "Lich Bane", "note": "Your first item.", "swap": ""}, {"item": "Sorcerer's Shoes", "note": "Penetration for burst.", "swap": ""}, {"item": "Zhonya's Hourglass", "note": "Stasis gives you a way out if you're caught, and also dodges their key spell.", "swap": ""}, {"item": "Banshee's Veil", "note": "Blocks the first spell that hits you.", "swap": ""}, {"item": "Rabadon's Deathcap", "note": "Still your biggest damage jump.", "swap": ""}, {"item": "Shadowflame", "note": "Extra damage on low-health targets to keep your kill pressure.", "swap": ""}]}], CAT={"dmg": "Damage", "tank": "Durability", "magic": "Ability power", "boots": "Boots"};
+  var root=document.querySelector('[data-builds="'+KEY+'"]'); if(!root)return;
+
+  // ====== Riot Data Dragon: one shared load for every champion on the page ======
+  var DD=window.__lolDD;
+  if(!DD){
+    DD=window.__lolDD=(function(){
+      var base='https://ddragon.leagueoflegends.com';
+      function norm(s){return String(s).replace(/[‘’]/g,"'").toLowerCase().trim()}
+      function getJson(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+      return getJson(base+'/api/versions.json').then(function(v){
+        var ver=v[0];
+        return getJson(base+'/cdn/'+ver+'/data/en_US/item.json').then(function(j){
+          var data=j.data||{}, byName={};
+          Object.keys(data).forEach(function(id){
+            var it=data[id];
+            if(!it||!it.maps||it.maps['11']!==true)return;          // Summoner's Rift only
+            var n=norm(it.name);
+            if(!(n in byName)||Number(id)<Number(byName[n]))byName[n]=id;
+          });
+          return {
+            find:function(name,hint){
+              if(hint&&data[hint]&&norm(data[hint].name)===norm(name))return String(hint);   // known id, checked by name
+              return byName[norm(name)]||null;
+            },
+            url:function(id){return base+'/cdn/'+ver+'/img/item/'+id+'.png'}
+          };
+        });
+      }).catch(function(){return null});    // offline or blocked: the letter badges stay
+    })();
+  }
+  function initials(n){return n.replace(/[^A-Za-z ]/g,'').split(' ').filter(Boolean).slice(0,2).map(function(w){return w[0]}).join('').toUpperCase()}
+  function icon(name,big){
+    var s=document.createElement('span');s.className='bs-ico'+(big?' lg':'');s.textContent=initials(name);
+    DD.then(function(dd){
+      if(!dd)return;
+      var id=dd.find(name,ITEMS[name]&&ITEMS[name].id);if(!id)return;
+      var img=new Image();img.alt='';img.decoding='async';
+      img.onload=function(){s.textContent='';s.classList.add('has');s.appendChild(img)};
+      img.onerror=function(){s.classList.add('fb')};                  // keep the letter badge if the image fails
+      img.src=dd.url(id);
+    });
+    return s;
+  }
+
+  var si=0, ii=0;
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  var pick=el('div','bs-pick'), when=el('div','bs-when'), grid=el('div','bs-grid'), det=el('div','bs-detail');
+  det.setAttribute('aria-live','polite');
+  root.appendChild(pick);root.appendChild(when);root.appendChild(grid);root.appendChild(det);
+  function render(){
+    var s=SETS[si];
+    pick.textContent='';
+    SETS.forEach(function(x,i){var b=el('button',null,x.name);b.type='button';b.setAttribute('aria-pressed',i===si);b.addEventListener('click',function(){si=i;render()});pick.appendChild(b)});
+    when.textContent='';
+    when.appendChild(el('b',null,'Use it when: '+s.when));
+    var tag=el('span','bs-src '+(s.src==='Data'?'d':'r'),s.src==='Data'?'From win-rate data':'My reasoning');
+    var nt=el('p','bs-note');nt.appendChild(tag);nt.appendChild(document.createTextNode(s.srcnote));when.appendChild(nt);
+    grid.textContent='';
+    s.slots.forEach(function(sl,i){
+      var it=ITEMS[sl.item];
+      var b=el('button','bs-item '+it.cat);b.type='button';b.setAttribute('aria-pressed',i===ii);
+      b.appendChild(icon(sl.item,false));
+      var t=el('span','bs-txt');
+      t.appendChild(el('span','n',it.cat==='boots'?(i+1)+' · Boots':String(i+1)));
+      t.appendChild(el('span','nm',sl.item));
+      t.appendChild(el('span','ct',CAT[it.cat]));
+      b.appendChild(t);
+      b.addEventListener('click',function(){ii=i;render()});
+      grid.appendChild(b);
+    });
+    var sl=s.slots[ii], it2=ITEMS[sl.item];
+    det.textContent='';
+    var dh=el('div','bs-dh');dh.appendChild(icon(sl.item,true));
+    var dt=el('div');dt.appendChild(el('h4',null,'Slot '+(ii+1)+': '+sl.item));dt.appendChild(el('div','cat',CAT[it2.cat]));
+    dh.appendChild(dt);det.appendChild(dh);
+    var p1=el('p');p1.appendChild(el('span','lbl','What it does'));p1.appendChild(document.createTextNode(it2.fx));det.appendChild(p1);
+    if(sl.note){var p2=el('p');p2.appendChild(el('span','lbl','Why it is here'));p2.appendChild(document.createTextNode(sl.note));det.appendChild(p2)}
+    if(sl.swap){var p3=el('p');p3.appendChild(el('span','lbl','Swap or skip'));p3.appendChild(document.createTextNode(sl.swap));det.appendChild(p3)}
+  }
+  render();
+})();
+
+
+})();
+
+(function(){
+  var keys=["rek-sai", "kindred", "shaco", "gwen", "shen", "evelynn"];
   var btns=[].slice.call(document.querySelectorAll('.switch button'));
   function show(k,scroll){
     if(keys.indexOf(k)<0)k=keys[0];
@@ -1723,7 +2001,7 @@ th{color:var(--gold);font-family:Cinzel,serif;font-size:14px}
 /* ====== Riot Data Dragon: champion portraits + ability icons (loaded live, letters stay if it fails) ====== */
 (function(){
   var base='https://ddragon.leagueoflegends.com';
-  var IDS={'rek-sai':'RekSai','kindred':'Kindred','shaco':'Shaco','gwen':'Gwen','shen':'Shen'};
+  var IDS={'rek-sai':'RekSai','kindred':'Kindred','shaco':'Shaco','gwen':'Gwen','shen':'Shen','evelynn':'Evelynn'};
   function getJson(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
   function pic(src,cls,ok,bad){var i=new Image();i.className=cls||'';i.alt='';i.decoding='async';i.onload=function(){ok(i)};i.onerror=function(){if(bad)bad()};i.src=src}
   getJson(base+'/api/versions.json').then(function(v){
